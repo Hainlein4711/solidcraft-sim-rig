@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "sim-rig",
+  "name": "Sim Rig",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "4040/4080 extrusion sim-racing and flight-sim mounts: VESA 75/100 brackets, PCD 145/135 dash mounts, button-box faceplates with OLED windows, HOTAS plates, and wheel hangers.",
+  "description": "README.md",
+  "category": "parts",
+  "tags": [
+    "sim-racing",
+    "sim-rig",
+    "4040",
+    "4080",
+    "vesa",
+    "button-box",
+    "hotas",
+    "flight-sim",
+    "extrusion",
+    "mounts"
+  ],
+  "permissions": [],
+  "files": [
+    { "asset": "sim-rig-0.1.0.zip", "role": "package" },
+    { "path": "images/workshop-card.png", "role": "image" },
+    { "path": "images/vesa-profile-mount.png", "role": "image" },
+    { "path": "images/wheelbase-dash-mount.png", "role": "image" },
+    { "path": "images/button-box-plate.png", "role": "image" },
+    { "path": "images/hotas-plate.png", "role": "image" },
+    { "path": "images/wheel-hanger-pcd70.png", "role": "image" },
+    { "path": "images/wheel-hanger-spigot.png", "role": "image" }
+  ]
+}

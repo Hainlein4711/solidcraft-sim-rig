@@ -1,0 +1,12 @@
+{
+  "entry": "wheelbase-dash-mount",
+  "params": {
+    "mount_target": "pcd-145",
+    "display_preset": "5.0in",
+    "tilt_deg": 15.0
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "mount_target": "pcd-145", "display_preset": "5.0in" } }
+  }
+}

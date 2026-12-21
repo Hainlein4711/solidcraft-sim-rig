@@ -1,0 +1,12 @@
+{
+  "entry": "wheel-wall-hanger",
+  "params": {
+    "mount_target": "profile-4040",
+    "hub_type": "pcd-70",
+    "tilt_deg": 10.0
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "mount_target": "profile-4040", "hub_type": "pcd-70" } }
+  }
+}

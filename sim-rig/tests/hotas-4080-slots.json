@@ -1,0 +1,11 @@
+{
+  "entry": "hotas-plate",
+  "params": {
+    "profile": "4080",
+    "device_preset": "universal-slots"
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "profile": "4080", "device_preset": "universal-slots" } }
+  }
+}

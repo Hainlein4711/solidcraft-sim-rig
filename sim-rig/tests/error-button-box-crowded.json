@@ -1,0 +1,11 @@
+{
+  "entry": "button-box-plate",
+  "params": {
+    "plate_width": 70.0,
+    "button_cols": 6,
+    "button_diameter": 16.0
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

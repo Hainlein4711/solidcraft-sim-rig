@@ -1,0 +1,15 @@
+{
+  "entry": "button-box-plate",
+  "params": {
+    "plate_width": 160.0,
+    "plate_height": 110.0,
+    "button_cols": 4,
+    "button_rows": 2,
+    "oled_window": "oled-096",
+    "corner_holes": true
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "oled_window": "oled-096", "buttons": 8 } }
+  }
+}

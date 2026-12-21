@@ -1,0 +1,383 @@
+{
+  "id": "sim-rig",
+  "name": "Sim Rig",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "4040/4080 aluminum-extrusion sim-racing and flight-sim mounts: VESA 75/100 profile brackets, PCD 145/135/78.4x66 wheelbase dash mounts, parametric button-box faceplates with OLED windows, HOTAS plates, and 70 mm PCD wheel hangers.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-sim-rig"
+  },
+  "runtime": {
+    "module": "sim-rig.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "solid.chamfer",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.slot.center_to_center",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Sim Rig",
+        "entries": [
+          "vesa-profile-mount",
+          "wheelbase-dash-mount",
+          "button-box-plate",
+          "hotas-plate",
+          "wheel-wall-hanger"
+        ],
+        "icon": "icons/sim-rig.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "vesa-profile-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "VESA 4040/4080 Profile Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create VESA Mount",
+          "x-solidcraft-icon": "icons/vesa-mount.svg",
+          "properties": {
+            "vesa_pattern": {
+              "type": "string",
+              "title": "VESA pattern",
+              "default": "combo",
+              "x-solidcraft-section": "VESA & profile",
+              "oneOf": [
+                { "const": "75x75", "title": "VESA 75 x 75 mm" },
+                { "const": "100x100", "title": "VESA 100 x 100 mm" },
+                { "const": "combo", "title": "Combo 75 x 75 + 100 x 100 mm" }
+              ]
+            },
+            "profile": {
+              "type": "string",
+              "title": "Extrusion profile",
+              "default": "4040",
+              "oneOf": [
+                { "const": "4040", "title": "4040 (40 mm single slot)" },
+                { "const": "4080", "title": "4080 (80 mm dual slot)" }
+              ]
+            },
+            "slot_width": {
+              "type": "string",
+              "title": "Profile slot width",
+              "default": "8",
+              "oneOf": [
+                { "const": "8", "title": "8 mm slot (standard 40-series)" },
+                { "const": "10", "title": "10 mm slot (heavy 40-series)" }
+              ]
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 5.0,
+              "maximum": 16.0
+            },
+            "anti_twist_tabs": {
+              "type": "boolean",
+              "title": "Add anti-twist slot alignment tabs",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "wheelbase-dash-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Wheelbase / Profile Dash Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Dash Mount",
+          "x-solidcraft-icon": "icons/dash-mount.svg",
+          "properties": {
+            "mount_target": {
+              "type": "string",
+              "title": "Mounting base pattern",
+              "default": "pcd-145",
+              "x-solidcraft-section": "Base attachment",
+              "oneOf": [
+                { "const": "pcd-145", "title": "Front-mount 145 mm PCD (4x M8 upper 2 bolts)" },
+                { "const": "pcd-135", "title": "Front-mount 135 mm PCD (4x M8 upper 2 bolts)" },
+                { "const": "bottom-78x66", "title": "78.4 x 66 mm front/top pattern (M6)" },
+                { "const": "profile-4040", "title": "4040 extrusion top mount (M8)" }
+              ]
+            },
+            "display_preset": {
+              "type": "string",
+              "title": "Display / dash size",
+              "default": "5.0in",
+              "x-solidcraft-section": "Display head",
+              "oneOf": [
+                { "const": "4.3in", "title": "4.3 inch dash (75 x 50 mm pattern)" },
+                { "const": "5.0in", "title": "5.0 inch dash (92 x 62 mm pattern)" },
+                { "const": "6.8in", "title": "6.8 inch wide dash (120 x 55 mm pattern)" },
+                { "const": "custom", "title": "Custom hole pattern" }
+              ]
+            },
+            "custom_hole_x": {
+              "type": "number",
+              "title": "Display hole spacing X",
+              "unit": "mm",
+              "default": 90.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": { "field": "display_preset", "eq": "custom" }
+            },
+            "custom_hole_y": {
+              "type": "number",
+              "title": "Display hole spacing Y",
+              "unit": "mm",
+              "default": 60.0,
+              "minimum": 20.0,
+              "maximum": 140.0,
+              "x-solidcraft-visible-when": { "field": "display_preset", "eq": "custom" }
+            },
+            "tilt_deg": {
+              "type": "number",
+              "title": "Screen tilt angle",
+              "unit": "deg",
+              "default": 15.0,
+              "minimum": 0.0,
+              "maximum": 45.0
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Forward offset",
+              "unit": "mm",
+              "default": 35.0,
+              "minimum": 15.0,
+              "maximum": 100.0
+            }
+          }
+        }
+      },
+      {
+        "name": "button-box-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Parametric Button-Box Faceplate",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Faceplate",
+          "x-solidcraft-icon": "icons/button-box.svg",
+          "properties": {
+            "plate_width": {
+              "type": "number",
+              "title": "Plate width",
+              "unit": "mm",
+              "default": 160.0,
+              "minimum": 70.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Plate dimensions"
+            },
+            "plate_height": {
+              "type": "number",
+              "title": "Plate height",
+              "unit": "mm",
+              "default": 110.0,
+              "minimum": 50.0,
+              "maximum": 240.0
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 8.0
+            },
+            "button_cols": {
+              "type": "integer",
+              "title": "Push-button columns",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 8,
+              "x-solidcraft-section": "Controls"
+            },
+            "button_rows": {
+              "type": "integer",
+              "title": "Push-button rows",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 5
+            },
+            "button_diameter": {
+              "type": "number",
+              "title": "Push-button hole diameter",
+              "unit": "mm",
+              "default": 12.2,
+              "minimum": 6.0,
+              "maximum": 22.0
+            },
+            "encoders_count": {
+              "type": "integer",
+              "title": "Rotary encoders (7.2 mm)",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 6
+            },
+            "toggles_count": {
+              "type": "integer",
+              "title": "Toggle switches (12.2 mm)",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 6
+            },
+            "oled_window": {
+              "type": "string",
+              "title": "OLED status window (oled-mockup compatible)",
+              "default": "oled-096",
+              "oneOf": [
+                { "const": "none", "title": "None" },
+                { "const": "oled-096", "title": "0.96 inch OLED window (24 x 13 mm)" },
+                { "const": "oled-130", "title": "1.3 inch OLED window (31 x 16 mm)" }
+              ]
+            },
+            "corner_holes": {
+              "type": "boolean",
+              "title": "4x M3 corner mounting holes",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "hotas-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "HOTAS / Shifter Profile Plate",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create HOTAS Plate",
+          "x-solidcraft-icon": "icons/hotas-plate.svg",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Extrusion profile",
+              "default": "4080",
+              "x-solidcraft-section": "Profile & pattern",
+              "oneOf": [
+                { "const": "4040", "title": "4040 (40 mm)" },
+                { "const": "4080", "title": "4080 (80 mm)" }
+              ]
+            },
+            "device_preset": {
+              "type": "string",
+              "title": "Hole pattern",
+              "default": "universal-slots",
+              "oneOf": [
+                { "const": "universal-slots", "title": "Universal 4x M6 adjustment slots" },
+                { "const": "custom", "title": "Custom X x Y bolt pattern" }
+              ]
+            },
+            "pattern_x": {
+              "type": "number",
+              "title": "Bolt spacing X",
+              "unit": "mm",
+              "default": 80.0,
+              "minimum": 20.0,
+              "maximum": 180.0,
+              "x-solidcraft-visible-when": { "field": "device_preset", "eq": "custom" }
+            },
+            "pattern_y": {
+              "type": "number",
+              "title": "Bolt spacing Y",
+              "unit": "mm",
+              "default": 100.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": { "field": "device_preset", "eq": "custom" }
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Device bolt diameter",
+              "unit": "mm",
+              "default": 6.4,
+              "minimum": 4.2,
+              "maximum": 9.0,
+              "x-solidcraft-visible-when": { "field": "device_preset", "eq": "custom" }
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 5.0,
+              "maximum": 16.0
+            }
+          }
+        }
+      },
+      {
+        "name": "wheel-wall-hanger",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Steering Wheel Hanger",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Wheel Hanger",
+          "x-solidcraft-icon": "icons/wheel-hanger.svg",
+          "properties": {
+            "mount_target": {
+              "type": "string",
+              "title": "Mount onto",
+              "default": "profile-4040",
+              "x-solidcraft-section": "Attachment",
+              "oneOf": [
+                { "const": "profile-4040", "title": "4040/4080 extrusion (2x M8)" },
+                { "const": "wall", "title": "Wall (2x countersunk screws)" }
+              ]
+            },
+            "hub_type": {
+              "type": "string",
+              "title": "Wheel hub interface",
+              "default": "pcd-70",
+              "oneOf": [
+                { "const": "pcd-70", "title": "70 mm PCD 6-bolt flange" },
+                { "const": "qr-spigot", "title": "Quick-release cylindrical spigot" }
+              ]
+            },
+            "spigot_diameter": {
+              "type": "number",
+              "title": "Spigot outer diameter",
+              "unit": "mm",
+              "default": 50.0,
+              "minimum": 25.0,
+              "maximum": 75.0,
+              "x-solidcraft-visible-when": { "field": "hub_type", "eq": "qr-spigot" }
+            },
+            "tilt_deg": {
+              "type": "number",
+              "title": "Upward display tilt",
+              "unit": "deg",
+              "default": 10.0,
+              "minimum": 0.0,
+              "maximum": 25.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

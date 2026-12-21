@@ -1,0 +1,13 @@
+{
+  "entry": "vesa-profile-mount",
+  "params": {
+    "vesa_pattern": "combo",
+    "profile": "4080",
+    "slot_width": "8",
+    "anti_twist_tabs": true
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "vesa_pattern": "combo", "profile": "4080" } }
+  }
+}

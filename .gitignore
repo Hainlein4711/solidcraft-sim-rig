@@ -1,0 +1,6 @@
+crate/target/
+sim-rig/sim-rig.wasm
+sim-rig.zip
+sim-rig-*.zip
+SHA256SUMS.txt
+out/

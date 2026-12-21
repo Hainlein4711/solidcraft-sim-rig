@@ -1,0 +1,13 @@
+{
+  "entry": "wheel-wall-hanger",
+  "params": {
+    "mount_target": "wall",
+    "hub_type": "qr-spigot",
+    "spigot_diameter": 50.0,
+    "tilt_deg": 10.0
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "mount_target": "wall", "hub_type": "qr-spigot" } }
+  }
+}
