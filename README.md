@@ -28,6 +28,10 @@ All five tools are in the **Sim Rig** drop-down.
 | `hotas-plate` | **HOTAS / Shifter Profile Plate** | 4040/4080 profile adapter plate with universal M6 adjustment slots or custom X×Y bolt pattern. |
 | `wheel-wall-hanger` | **Steering Wheel Hanger** | 4040/4080 extrusion or wall-mounted hanger with 70 mm PCD 6-bolt flange or cylindrical quick-release spigot. |
 
+## In SolidCraft
+
+![Sim Rig in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | VESA 75/100 4080 Mount | 145 mm PCD Dash Mount | Button-Box Faceplate |
