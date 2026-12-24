@@ -23,10 +23,10 @@ All five tools are in the **Sim Rig** drop-down.
 | Tool | In the Sim Rig drop-down | Description |
 |---|---|---|
 | `vesa-profile-mount` | **VESA 4040/4080 Profile Mount** | VESA 75×75, 100×100, or combo plate for 4040/4080 extrusions with 8/10 mm slot anti-twist tabs and M8 bolt holes. |
-| `wheelbase-dash-mount` | **Wheelbase / Profile Dash Mount** | Angled 4.3"/5.0"/6.8"/custom dash mount for 145 mm PCD, 135 mm PCD, 78.4×66 mm bottom-pattern, or 4040 extrusion. |
+| `wheelbase-dash-mount` | **Wheelbase / Profile Dash Mount** | 4.3"/5.0"/6.8"/custom dash mount with a display plate tilted by `0°–45°` for 145 mm PCD, 135 mm PCD, 78.4×66 mm bottom-pattern, or 4040 extrusion. |
 | `button-box-plate` | **Parametric Button-Box Faceplate** | Parametric faceplate with push-button grid, rotary encoders, toggle switches, corner M3 holes, and optional `0.96"`/`1.3"` OLED window. |
 | `hotas-plate` | **HOTAS / Shifter Profile Plate** | 4040/4080 profile adapter plate with universal M6 adjustment slots or custom X×Y bolt pattern. |
-| `wheel-wall-hanger` | **Steering Wheel Hanger** | 4040/4080 extrusion or wall-mounted hanger with 70 mm PCD 6-bolt flange or cylindrical quick-release spigot. |
+| `wheel-wall-hanger` | **Steering Wheel Hanger** | 4040/4080 extrusion or wall-mounted hanger with 70 mm PCD 6-bolt flange or cylindrical quick-release spigot; the flange holes run square to the tilted flange. |
 
 ## In SolidCraft
 

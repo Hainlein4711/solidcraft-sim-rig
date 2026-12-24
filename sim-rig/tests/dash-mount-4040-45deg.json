@@ -1,0 +1,16 @@
+{
+  "entry": "wheelbase-dash-mount",
+  "params": {
+    "tilt_deg": 45,
+    "display_preset": "6.8in",
+    "mount_target": "profile-4040"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 115598.222
+      }
+    }
+  }
+}

@@ -3,6 +3,8 @@
 mod button_box_plate;
 #[allow(dead_code)]
 mod common;
+#[cfg(test)]
+mod probe;
 mod hotas_plate;
 mod vesa_profile_mount;
 mod wheel_wall_hanger;

@@ -1,0 +1,12 @@
+{
+  "entry": "wheelbase-dash-mount",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 119867.697
+      }
+    }
+  }
+}

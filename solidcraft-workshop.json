@@ -3,7 +3,7 @@
   "id": "sim-rig",
   "name": "Sim Rig",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Sim-racing and flight-sim mounts for 4040/4080 extrusion: VESA brackets, dash mounts, button-box faceplates, HOTAS plates and wheel hangers.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "sim-rig-0.1.0.zip", "role": "package" },
+    { "asset": "sim-rig-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/vesa-profile-mount.png", "role": "image" },
     { "path": "images/wheelbase-dash-mount.png", "role": "image" },

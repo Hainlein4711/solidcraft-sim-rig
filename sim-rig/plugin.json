@@ -1,7 +1,7 @@
 {
   "id": "sim-rig",
   "name": "Sim Rig",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "4040/4080 aluminum-extrusion sim-racing and flight-sim mounts: VESA 75/100 profile brackets, PCD 145/135/78.4x66 wheelbase dash mounts, parametric button-box faceplates with OLED windows, HOTAS plates, and 70 mm PCD wheel hangers.",
   "capabilities": [
