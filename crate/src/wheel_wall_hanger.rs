@@ -75,12 +75,15 @@ pub fn steps(r: &WheelHangerRequest, origin_x: f64) -> Vec<Step> {
     ));
 
     let z_head = base_t + neck_h;
-    let tilt_axis = if r.tilt_deg.abs() < 0.1 {
-        None
-    } else {
-        let rad = r.tilt_deg.to_radians();
-        Some([0.0, rad.sin(), rad.cos()])
-    };
+    let (st, ct) = r.tilt_deg.to_radians().sin_cos();
+    let tilted = r.tilt_deg.abs() >= 0.1;
+    let tilt_axis = if tilted { Some([0.0, st, ct]) } else { None };
+    // A point on the tilted hub: u across, v up the flange, t out along its axis.
+    let at = |u: f64, v: f64, t: f64| [cx + u, cy + v * ct + t * st, z_head - 2.0 - v * st + t * ct];
+    if tilted {
+        // The hub leans away from the straight neck, so the neck turns to follow it.
+        out.push(cylinder_step(0, false, "", at(0.0, 0.0, -14.0), 36.0, 15.0, tilt_axis, "join"));
+    }
 
     if r.hub_type == "pcd-70" {
         let flange_t = 10.0;
@@ -97,15 +100,13 @@ pub fn steps(r: &WheelHangerRequest, origin_x: f64) -> Vec<Step> {
         // 6x M5 holes on 70 mm PCD (radius 35 mm)
         for i in 0..6 {
             let a = f64::from(i) * std::f64::consts::FRAC_PI_3;
-            let hx = cx + 35.0 * a.cos();
-            let hy = cy + 35.0 * a.sin();
             out.push(cylinder_step(
                 0,
                 false,
                 "",
-                [hx, hy, z_head - 4.0],
+                at(35.0 * a.cos(), 35.0 * a.sin(), -1.0),
                 5.4,
-                flange_t + 8.0,
+                flange_t + 4.0,
                 tilt_axis,
                 "cut",
             ));
@@ -134,4 +135,45 @@ pub fn reply(r: &WheelHangerRequest, body: &str) -> Value {
         "hub_type": r.hub_type,
         "tilt_deg": round(r.tilt_deg)
     })
+}
+
+#[cfg(test)]
+mod function_tests {
+    use super::*;
+    use crate::probe::{Model, along};
+
+    #[test]
+    fn flange_holes_go_square_through_the_tilted_flange() {
+        for tilt in [0.0, 10.0, 25.0] {
+            let r = request(&json!({"tilt_deg": tilt})).unwrap();
+            let m = Model::new(&steps(&r, 0.0), 0);
+            let t = f64::to_radians(tilt);
+            let (n, v) = ([0.0, t.sin(), t.cos()], [0.0, t.cos(), -t.sin()]);
+            for i in 0..6 {
+                let a = f64::from(i) * std::f64::consts::FRAC_PI_3;
+                let c = along(along([25.0, 40.0, 34.0], [1.0, 0.0, 0.0], 35.0 * a.cos()), v, 35.0 * a.sin());
+                assert!(m.clear(along(c, n, -5.0), n, 60.0), "{tilt}: hole {i} is blocked");
+                let out = along(along(c, [1.0, 0.0, 0.0], 4.0 * a.cos()), v, 4.0 * a.sin());
+                assert!(m.solid(along(out, n, 6.0)), "{tilt}: no flange around hole {i}");
+            }
+        }
+    }
+
+    /// The neck carries the flange all round, also when the flange leans away from it.
+    #[test]
+    fn neck_meets_the_flange_all_round() {
+        for hub in ["pcd-70", "qr-spigot"] {
+            for tilt in [0.0, 25.0] {
+                let r = request(&json!({"hub_type": hub, "tilt_deg": tilt, "spigot_diameter": 50.0})).unwrap();
+                let m = Model::new(&steps(&r, 0.0), 0);
+                let t = f64::to_radians(tilt);
+                let (n, v) = ([0.0, t.sin(), t.cos()], [0.0, t.cos(), -t.sin()]);
+                for i in 0..12 {
+                    let a = f64::from(i) * std::f64::consts::FRAC_PI_6;
+                    let c = along(along([25.0, 40.0, 34.0], [1.0, 0.0, 0.0], 17.0 * a.cos()), v, 17.0 * a.sin());
+                    assert!(m.solid(along(c, n, -0.3)), "{hub} {tilt}: gap below the flange at {i}");
+                }
+            }
+        }
+    }
 }
