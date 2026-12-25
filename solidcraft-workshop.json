@@ -3,10 +3,10 @@
   "id": "sim-rig",
   "name": "Sim Rig",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Sim-racing and flight-sim mounts for 4040/4080 extrusion: VESA brackets, dash mounts, button-box faceplates, HOTAS plates and wheel hangers.",
+  "summary": "Sim racing and flight sim mounts for 4040 and 4080 profiles: wheelbase and VESA brackets, button-box plates, HOTAS plates and wheel hangers.",
   "description": "README.md",
   "category": "parts",
   "tags": [
@@ -18,18 +18,19 @@
     "button-box",
     "hotas",
     "flight-sim",
-    "extrusion",
-    "mounts"
+    "wheel-hanger",
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
-    { "asset": "sim-rig-0.1.1.zip", "role": "package" },
+    { "asset": "sim-rig-0.1.2.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/vesa-profile-mount.png", "role": "image" },
     { "path": "images/wheelbase-dash-mount.png", "role": "image" },
     { "path": "images/button-box-plate.png", "role": "image" },
     { "path": "images/hotas-plate.png", "role": "image" },
     { "path": "images/wheel-hanger-pcd70.png", "role": "image" },
-    { "path": "images/wheel-hanger-spigot.png", "role": "image" }
+    { "path": "images/wheel-hanger-spigot.png", "role": "image" },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
