@@ -3,6 +3,7 @@
 mod button_box_plate;
 #[allow(dead_code)]
 mod common;
+mod host;
 #[cfg(test)]
 mod probe;
 mod hotas_plate;
@@ -14,12 +15,12 @@ mod wheelbase_dash_mount;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{
         button_box_plate, hotas_plate, vesa_profile_mount, wheel_wall_hanger,
         wheelbase_dash_mount,
@@ -29,23 +30,28 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let preview = is_preview();
-            let result = match entry.as_str() {
-                "vesa-profile-mount" => run_vesa(&params),
-                "wheelbase-dash-mount" => run_dash(&params),
-                "button-box-plate" => run_button_box(&params, preview),
-                "hotas-plate" => run_hotas(&params),
-                "wheel-wall-hanger" => run_wheel_hanger(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let preview = is_preview();
+        let result = match entry {
+            "vesa-profile-mount" => run_vesa(&params),
+            "wheelbase-dash-mount" => run_dash(&params),
+            "button-box-plate" => run_button_box(&params, preview),
+            "hotas-plate" => run_hotas(&params),
+            "wheel-wall-hanger" => run_wheel_hanger(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn is_preview() -> bool {
