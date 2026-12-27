@@ -45,12 +45,14 @@ pub fn steps(r: &HotasPlateRequest, origin_x: f64) -> Vec<Step> {
     let cx = origin_x + plate_w / 2.0;
     let cy = plate_h / 2.0;
     let tab_h = 3.5;
+    // The plate lies on the bed and the slot tabs point up, so nothing overhangs.
+    let top = r.thickness + tab_h;
 
     let mut out = Vec::new();
     out.extend(extruded_profile(
         0,
         "XY",
-        tab_h,
+        0.0,
         rectangle(
             [origin_x, 0.0],
             [origin_x + plate_w, plate_h],
@@ -74,7 +76,7 @@ pub fn steps(r: &HotasPlateRequest, origin_x: f64) -> Vec<Step> {
             0,
             false,
             "",
-            &Block::centred(cx + dx, cy, 7.7, 36.0, 0.0, tab_h + 0.5),
+            &Block::centred(cx + dx, cy, 7.7, 36.0, r.thickness - 0.5, top),
             "join",
         ));
     }
@@ -87,7 +89,7 @@ pub fn steps(r: &HotasPlateRequest, origin_x: f64) -> Vec<Step> {
             "",
             [cx + dx, cy, -OVERRUN],
             8.4,
-            tab_h + r.thickness + 2.0 * OVERRUN,
+            top + 2.0 * OVERRUN,
             None,
             "cut",
         ));
@@ -101,7 +103,7 @@ pub fn steps(r: &HotasPlateRequest, origin_x: f64) -> Vec<Step> {
                 out.extend(extruded_profile(
                     idx,
                     "XY",
-                    tab_h - OVERRUN,
+                    -OVERRUN,
                     sketch_step(
                         "sketch.slot.center_to_center",
                         json!({
@@ -126,7 +128,7 @@ pub fn steps(r: &HotasPlateRequest, origin_x: f64) -> Vec<Step> {
                     0,
                     false,
                     "",
-                    [cx + dx, cy + dy, tab_h - OVERRUN],
+                    [cx + dx, cy + dy, -OVERRUN],
                     r.hole_diameter,
                     r.thickness + 2.0 * OVERRUN,
                     None,

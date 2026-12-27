@@ -198,4 +198,17 @@ mod tests {
             .is_err()
         );
     }
+
+    #[test]
+    fn plates_lie_on_the_bed_with_the_tabs_on_top() {
+        let p = json!({});
+        let hotas = hotas_plate::steps(&hotas_plate::request(&p).unwrap(), 0.0);
+        let vesa = vesa_profile_mount::steps(&vesa_profile_mount::request(&p).unwrap(), 0.0);
+        for steps in [&hotas, &vesa] {
+            assert_eq!(steps[0].params["offset"], json!(0.0));
+            let tab = steps.iter().find(|s| s.command == "solid.box").unwrap();
+            assert_eq!(tab.params["corner"][2], json!(7.5));
+            assert_eq!(tab.params["height"], json!(4.0));
+        }
+    }
 }

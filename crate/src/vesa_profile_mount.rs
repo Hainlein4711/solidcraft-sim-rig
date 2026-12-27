@@ -41,13 +41,14 @@ pub fn steps(r: &VesaMountRequest, origin_x: f64) -> Vec<Step> {
     let cx = origin_x + plate_w / 2.0;
     let cy = plate_h / 2.0;
     let tab_h = if r.anti_twist_tabs { 3.5 } else { 0.0 };
-    let z0 = tab_h;
+    // The plate lies on the bed and the slot tabs point up, so nothing overhangs.
+    let top = r.thickness + tab_h;
 
     let mut out = Vec::new();
     out.extend(extruded_profile(
         0,
         "XY",
-        z0,
+        0.0,
         rectangle(
             [cx - plate_w / 2.0, cy - plate_h / 2.0],
             [cx + plate_w / 2.0, cy + plate_h / 2.0],
@@ -60,7 +61,7 @@ pub fn steps(r: &VesaMountRequest, origin_x: f64) -> Vec<Step> {
         "new",
     ));
 
-    // Anti-twist alignment tabs on Z = 0..tab_h
+    // Anti-twist alignment tabs on top of the plate
     if r.anti_twist_tabs {
         let tab_w = r.slot_width - 0.3;
         let offsets = if r.profile == "4080" {
@@ -73,7 +74,7 @@ pub fn steps(r: &VesaMountRequest, origin_x: f64) -> Vec<Step> {
                 0,
                 false,
                 "",
-                &Block::centred(cx + dx, cy, tab_w, plate_h * 0.75, 0.0, tab_h + 0.5),
+                &Block::centred(cx + dx, cy, tab_w, plate_h * 0.75, r.thickness - 0.5, top),
                 "join",
             ));
         }
@@ -94,7 +95,7 @@ pub fn steps(r: &VesaMountRequest, origin_x: f64) -> Vec<Step> {
                     0,
                     false,
                     "",
-                    [cx + dx, cy + dy, z0 - OVERRUN],
+                    [cx + dx, cy + dy, -OVERRUN],
                     4.5,
                     r.thickness + 2.0 * OVERRUN,
                     None,
@@ -118,7 +119,7 @@ pub fn steps(r: &VesaMountRequest, origin_x: f64) -> Vec<Step> {
                 "",
                 [cx + dx, cy + dy, -OVERRUN],
                 8.4,
-                tab_h + r.thickness + 2.0 * OVERRUN,
+                top + 2.0 * OVERRUN,
                 None,
                 "cut",
             ));
