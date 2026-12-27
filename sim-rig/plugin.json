@@ -1,7 +1,7 @@
 {
   "id": "sim-rig",
   "name": "Sim Rig",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "4040/4080 aluminum-extrusion sim-racing and flight-sim mounts: VESA 75/100 profile brackets, PCD 145/135/78.4x66 wheelbase dash mounts, parametric button-box faceplates with OLED windows, HOTAS plates, and 70 mm PCD wheel hangers.",
   "capabilities": [
@@ -60,6 +60,7 @@
             "vesa_pattern": {
               "type": "string",
               "title": "VESA pattern",
+              "description": "Distance of the screw holes on the back of your monitor. Combo has both patterns.",
               "default": "combo",
               "x-solidcraft-section": "VESA & profile",
               "oneOf": [
@@ -71,6 +72,7 @@
             "profile": {
               "type": "string",
               "title": "Extrusion profile",
+              "description": "Size of the aluminium profile the plate is bolted to.",
               "default": "4040",
               "oneOf": [
                 { "const": "4040", "title": "4040 (40 mm single slot)" },
@@ -80,6 +82,7 @@
             "slot_width": {
               "type": "string",
               "title": "Profile slot width",
+              "description": "Width of the slot in your profile. The alignment tabs are made to fit it.",
               "default": "8",
               "oneOf": [
                 { "const": "8", "title": "8 mm slot (standard 40-series)" },
@@ -89,6 +92,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate. More makes it stiffer.",
               "unit": "mm",
               "default": 8.0,
               "minimum": 5.0,
@@ -97,6 +101,7 @@
             "anti_twist_tabs": {
               "type": "boolean",
               "title": "Add anti-twist slot alignment tabs",
+              "description": "Adds small tabs that go into the profile slot and keep the plate from turning.",
               "default": true
             }
           }
@@ -116,6 +121,7 @@
             "mount_target": {
               "type": "string",
               "title": "Mounting base pattern",
+              "description": "What the bracket is bolted to. The hole pattern follows this choice.",
               "default": "pcd-145",
               "x-solidcraft-section": "Base attachment",
               "oneOf": [
@@ -128,6 +134,7 @@
             "display_preset": {
               "type": "string",
               "title": "Display / dash size",
+              "description": "Hole pattern of the display. Choose Custom hole pattern for any other.",
               "default": "5.0in",
               "x-solidcraft-section": "Display head",
               "oneOf": [
@@ -140,6 +147,7 @@
             "custom_hole_x": {
               "type": "number",
               "title": "Display hole spacing X",
+              "description": "Distance between the display holes from left to right, from middle to middle.",
               "unit": "mm",
               "default": 90.0,
               "minimum": 20.0,
@@ -149,6 +157,7 @@
             "custom_hole_y": {
               "type": "number",
               "title": "Display hole spacing Y",
+              "description": "Distance between the display holes from top to bottom, from middle to middle.",
               "unit": "mm",
               "default": 60.0,
               "minimum": 20.0,
@@ -158,6 +167,7 @@
             "tilt_deg": {
               "type": "number",
               "title": "Screen tilt angle",
+              "description": "How far the display leans back. 0 keeps it upright.",
               "unit": "deg",
               "default": 15.0,
               "minimum": 0.0,
@@ -166,6 +176,7 @@
             "arm_length": {
               "type": "number",
               "title": "Forward offset",
+              "description": "Distance between the base and the display.",
               "unit": "mm",
               "default": 35.0,
               "minimum": 15.0,
@@ -188,6 +199,7 @@
             "plate_width": {
               "type": "number",
               "title": "Plate width",
+              "description": "Outside width of the plate.",
               "unit": "mm",
               "default": 160.0,
               "minimum": 70.0,
@@ -197,6 +209,7 @@
             "plate_height": {
               "type": "number",
               "title": "Plate height",
+              "description": "Outside height of the plate.",
               "unit": "mm",
               "default": 110.0,
               "minimum": 50.0,
@@ -205,6 +218,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate. More makes it stiffer.",
               "unit": "mm",
               "default": 4.0,
               "minimum": 2.0,
@@ -213,6 +227,7 @@
             "button_cols": {
               "type": "integer",
               "title": "Push-button columns",
+              "description": "Number of push buttons side by side.",
               "default": 4,
               "minimum": 1,
               "maximum": 8,
@@ -221,6 +236,7 @@
             "button_rows": {
               "type": "integer",
               "title": "Push-button rows",
+              "description": "Number of rows of push buttons.",
               "default": 2,
               "minimum": 1,
               "maximum": 5
@@ -228,6 +244,7 @@
             "button_diameter": {
               "type": "number",
               "title": "Push-button hole diameter",
+              "description": "Diameter of the holes for the push buttons. Choose a little more than the thread of the button.",
               "unit": "mm",
               "default": 12.2,
               "minimum": 6.0,
@@ -236,6 +253,7 @@
             "encoders_count": {
               "type": "integer",
               "title": "Rotary encoders (7.2 mm)",
+              "description": "Number of holes for rotary encoders in the bottom row. 0 leaves them out.",
               "default": 2,
               "minimum": 0,
               "maximum": 6
@@ -243,6 +261,7 @@
             "toggles_count": {
               "type": "integer",
               "title": "Toggle switches (12.2 mm)",
+              "description": "Number of holes for toggle switches in the bottom row. 0 leaves them out.",
               "default": 2,
               "minimum": 0,
               "maximum": 6
@@ -250,6 +269,7 @@
             "oled_window": {
               "type": "string",
               "title": "OLED status window (oled-mockup compatible)",
+              "description": "Adds a window for a small display near the top edge.",
               "default": "oled-096",
               "oneOf": [
                 { "const": "none", "title": "None" },
@@ -260,6 +280,7 @@
             "corner_holes": {
               "type": "boolean",
               "title": "4x M3 corner mounting holes",
+              "description": "Adds a screw hole in each corner of the plate.",
               "default": true
             }
           }
@@ -279,6 +300,7 @@
             "profile": {
               "type": "string",
               "title": "Extrusion profile",
+              "description": "Size of the aluminium profile the plate is bolted to.",
               "default": "4080",
               "x-solidcraft-section": "Profile & pattern",
               "oneOf": [
@@ -289,6 +311,7 @@
             "device_preset": {
               "type": "string",
               "title": "Hole pattern",
+              "description": "Slots that fit many devices, or four holes at your own distances.",
               "default": "universal-slots",
               "oneOf": [
                 { "const": "universal-slots", "title": "Universal 4x M6 adjustment slots" },
@@ -298,6 +321,7 @@
             "pattern_x": {
               "type": "number",
               "title": "Bolt spacing X",
+              "description": "Distance between the bolts from left to right, from middle to middle.",
               "unit": "mm",
               "default": 80.0,
               "minimum": 20.0,
@@ -307,6 +331,7 @@
             "pattern_y": {
               "type": "number",
               "title": "Bolt spacing Y",
+              "description": "Distance between the bolts from front to back, from middle to middle.",
               "unit": "mm",
               "default": 100.0,
               "minimum": 20.0,
@@ -316,6 +341,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Device bolt diameter",
+              "description": "Diameter of the bolt holes. Choose a little more than the bolt.",
               "unit": "mm",
               "default": 6.4,
               "minimum": 4.2,
@@ -325,6 +351,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate. More makes it stiffer.",
               "unit": "mm",
               "default": 8.0,
               "minimum": 5.0,
@@ -347,6 +374,7 @@
             "mount_target": {
               "type": "string",
               "title": "Mount onto",
+              "description": "Whether the hanger is bolted to a profile or screwed to a wall.",
               "default": "profile-4040",
               "x-solidcraft-section": "Attachment",
               "oneOf": [
@@ -357,6 +385,7 @@
             "hub_type": {
               "type": "string",
               "title": "Wheel hub interface",
+              "description": "Choose the flange with six bolts, or a round spigot that a quick-release goes onto.",
               "default": "pcd-70",
               "oneOf": [
                 { "const": "pcd-70", "title": "70 mm PCD 6-bolt flange" },
@@ -366,6 +395,7 @@
             "spigot_diameter": {
               "type": "number",
               "title": "Spigot outer diameter",
+              "description": "Outside diameter of the round spigot. Measure the inside of your quick-release.",
               "unit": "mm",
               "default": 50.0,
               "minimum": 25.0,
@@ -375,6 +405,7 @@
             "tilt_deg": {
               "type": "number",
               "title": "Upward display tilt",
+              "description": "How far the wheel is tilted upwards. 0 keeps it straight.",
               "unit": "deg",
               "default": 10.0,
               "minimum": 0.0,
